@@ -28,8 +28,9 @@ The Service Discovery (SeD) protocol resolves these challenges by introducing an
 
 This is the first draft.
 
-- [SeD-01: Identity Architechture & Lifecycle](./SeD-01.md)
+- [SeD-01: Identity Architechture](./SeD-01.md)
 - [SeD-02: Capability Signaling Protocol](./SeD-02.md)
 - [SeD-03: Evidence-Based Attestation & Web of Trust (WoT)](./SeD-03.md)
 - [SeD-04: Network Infrastructure and Spam Mitigation](./SeD-04.md)
-- [SeD-05: Local Client Evaluation](./SeD-05.md)
+- [SeD-05: Revocation Framework](./SeD-05.md)
+- [SeD-06: Local Client Evaluation & Trust Inversion](./SeD-06.md)
