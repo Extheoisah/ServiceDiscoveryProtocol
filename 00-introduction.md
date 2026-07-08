@@ -28,7 +28,7 @@ The Service Discovery (SeD) protocol resolves these challenges by introducing an
 
 This is the first draft.
 
-- [SeD-01: Identity Architechture](./SeD-01.md)
+- [SeD-01: Identity Architecture](./SeD-01.md)
 - [SeD-02: Capability Signaling Protocol](./SeD-02.md)
 - [SeD-03: Evidence-Based Attestation & Web of Trust (WoT)](./SeD-03.md)
 - [SeD-04: Network Infrastructure and Spam Mitigation](./SeD-04.md)
