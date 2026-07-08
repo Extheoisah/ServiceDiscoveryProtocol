@@ -6,6 +6,8 @@ Capability signals inform the network of a provider's operational presence, avai
 
 Signals MUST be formatted as Nostr **Parameterized Replaceable Events** [(`kind:30078`)](https://github.com/nostr-protocol/nips/blob/master/78.md). Using a unique application identifier string guarantees that relays only store a provider’s *most recent operational state*, eliminating historical data bloat.
 
+Capability signals MUST be signed by the Service's currently authorized OPK. Clients MUST verify that OPK through the NIP-05 authorization flow defined in [SeD-01](./SeD-01.md) before using any advertised capability data.
+
 ## 2.2 Standardized Tag Schema
 
 Every capability event MUST populate the following tag array. Unrecognized tags MUST be ignored by older clients to preserve forward compatibility.
@@ -20,7 +22,7 @@ Every capability event MUST populate the following tag array. Unrecognized tags 
 | `["rail", "<string>"]` | 1 or More | The payment infrastructure used for localized distribution. | `["rail", "bank"]` |
 | `["capacity_tier", "X"]` | Exactly 1 | The maximum transaction tier the service currently can absorb safely. | `["capacity_tier", "tier_3"]` |
 | `["expiration", "<unix>"]` | Exactly 1 | The expiration UNIX timestamp (TTL) for this signal. Max 7 days out. | `["expiration", "1783313600"]` |
-| `["endpoint", "<url>", "<port>"]` | Exactly 1 | The absolute network interface address for off-chain API execution. | `["endpoint", "api.service.com", "443"]` |
+| `["endpoint", "<url>", "<port>"]` | Exactly 1 | The absolute network interface address for off-chain API execution. | `["endpoint", "https://api.service.com", "443"]` |
 
 ## 2.3 Complete Signal Payload Example
 
@@ -40,11 +42,12 @@ Every capability event MUST populate the following tag array. Unrecognized tags 
     ["rail", "bank_transfer"],
     ["capacity_tier", "tier_3"],
     ["expiration", "1783313600"],
-    ["endpoint", "api.tando.co", "443"],
-    ["delegation", "<Identity_Public_Key>", "kind=30078", "created_after=1780000000", "created_before=1790000000", "sig=<Delegation_Signature>"]
+    ["endpoint", "https://api.tando.co", "443"]
   ],
   "content": "Operational SLA window: 06:00 to 22:00 EAT.",
   "sig": "<Operational_Signature>"
 }
 
 ```
+
+The signal intentionally does not include a delegation tag in this version of the protocol. The OPK is authorized by the Service's NIP-05 record, while reputation and attestations are resolved against the IPK found in the same record.
