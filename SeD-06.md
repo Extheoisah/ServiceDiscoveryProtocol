@@ -1,4 +1,4 @@
-# SeD-05: Local Client Evaluation & Trust Inversion
+# SeD-06: Local Client Evaluation & Trust Inversion
 
 SeD enforces a decentralized validation model at the edges of the network. The responsibility of calculating risk is shifted entirely to the client application querying the data layer.
 

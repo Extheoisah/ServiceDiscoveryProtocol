@@ -31,7 +31,7 @@ Every capability event MUST populate the following tag array. Unrecognized tags 
   "created_at": 1782691200,
   "kind": 30078,
   "tags": [
-    ["protocol", "ldp"],
+    ["protocol", "sed"],
     ["d", "capability-signal"],
     ["nip05", "api@service.com"],
     ["region", "TZ"],

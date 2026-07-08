@@ -3,7 +3,7 @@
 ---
 
 SeD is a peer discovery and reputation framework layered on top of the Nostr protocol. It enables Services to advertise regional liquidity and verify counterparty reliability via a factual Web of Trust (WoT).
-*"Services"* in this context can refer to any enitity that can provide a form of API service to a client. These may include regional payment providers, liquidity desks, mining pools, and Bitcoin-native fintechs.
+*"Services"* in this context can refer to any entity that can provide a form of API service to a client. These may include regional payment providers, liquidity desks, mining pools, and Bitcoin-native fintechs.
 
 SeD strictly decouples the **discovery layer** from the **transactional/settlement layer**. It dictates how information is broadcasted and evaluated without facilitating any asset transfers directly.
 

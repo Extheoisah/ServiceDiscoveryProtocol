@@ -6,12 +6,12 @@ To ensure sovereign operations and long-term reputation preservation under routi
 
 Every Service MUST maintain two distinct cryptographic keypairs using the `secp256k1` curve:
 
-1. **Master Identity Key (Identity Public Key - IPK):** A highly secured keypair representing the permanent public identity of the business. All historical reputation, peer attestations, and external evaluations attach permanently to this key.
+1. **Master Identity Key (Identity Public Key - IPK):** A highly secured keypair representing the permanent public identity of the service. All historical reputation, peer attestations, and external evaluations attach permanently to this key.
 2. **Operational Key (Operational Public Key - OPK):** A short-lived, hot keypair utilized by automated server environments to sign live capability signals and heartbeat events.
 
 ### IPK vs. OPK
 
-1. The Identity Public Key (IPK) — This is the Master public key. It is the primary Nostr npub representing the business entity. It should be secured with the same protection as a private key. If the IPK gets compromised, the Service' identity is at risk of losing its attestations and credibility. Its role is to collect peer-to-peer Attestations. When another service reviews or vouches for a Service, they target this master IPK.
+1. The Identity Public Key (IPK) — This is the Master public key. It is the primary Nostr npub representing the Serive. It should be secured with the same protection as a private key. If the IPK gets compromised, the Service' identity is at risk of losing its attestations and credibility. Its role is to collect peer-to-peer Attestations. When another service reviews or vouches for a Service, they target this master IPK.
 2. The Operational Public Key (OPK) — This is the hot or operational public key. This is a separate, secondary Nostr npub generated specifically for an automated server or API node. It signs the automated Capability Signals and liveness heartbeats sent to the relays every few days.
 
 ## 1.1 Identity Verification via NIP-05
