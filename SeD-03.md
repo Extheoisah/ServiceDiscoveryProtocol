@@ -27,23 +27,33 @@ To preserve corporate transaction privacy and mask business-sensitive volume fig
 * `sla_compliance: target_met` – Interaction successfully concluded within agreed operational limits.
 * `sla_compliance: target_missed` – Counterparty failed to fulfill structural API or settlement SLAs.
 
-## 3.3 Target Anchoring & Storage Requirement
+## 3.3 Target Anchoring & Update Semantics
 
 Attestations MUST target the service’s Master IPK, not their transient operational keys.
 
-To ensure long-term availability across the network, Attestations utilize the Nostr regular event range (1000 - 9999), forcing relays to persist the feedback long-term on disk rather than dropping it immediately.
+Attestations represent the attester's current public posture toward a subject for a specific interaction type. To make updates deterministic, SeD attestations MUST use parameterized replaceable events in the application-specific Nostr range. The current attestation event kind is `30079`.
+
+Each attestation MUST include a deterministic `d` tag in the following format:
+
+```text
+attestation:<subject_ipk>:<type>
+```
+
+This creates one active attestation per `attester IPK + subject IPK + interaction type`. When the same attester publishes a newer event with the same `d` tag, clients MUST treat the newer event as replacing the older posture.
 
 ## 3.4 Event Structure
 
-Attestations are immutable, cumulative entries.
+Attestations are current-state relationship records. Clients MAY archive older versions for audit purposes, but trust evaluation MUST use the latest valid attestation for each `attester + subject + type` tuple.
 
 ```json
 {
   "id": "a84d2b1e...",
   "pubkey": "<service_A_identity_public_key>",
   "created_at": 1782695000,
-  "kind": 1,
+  "kind": 30079,
   "tags": [
+    ["protocol", "sed"],
+    ["d", "attestation:<service_B_identity_public_key>:liquidity"],
     ["p", "<service_B_identity_public_key>", "subject"],
     ["type", "liquidity"],
     ["relationship_start", "1688040000"],
@@ -60,8 +70,10 @@ Attestations are immutable, cumulative entries.
 
 ## 3.5 Negative Signals and Dispute Framework
 
-* **Attestation Overwrites:** If a long-term business relationship degrades, a counterparty updates their public posture by publishing a *new* attestation event. When client engines run trust analysis, the most recent attestation from a given `pubkey` to a subject `pubkey` overrides prior entries.
+* **Attestation Updates:** If a long-term business relationship changes, a counterparty updates their public posture by publishing a new `kind:30079` attestation with the same `d` tag. The newest valid event replaces the older posture for client evaluation.
 * **Malicious Behavior Disputes:** If an actor commits flat-out fraud, any participant MAY issue an explicit dispute tag: `["dispute", "malicious_actor"]`. This flag warns downstream graph parsers to isolate the target node immediately pending external verification.
+
+Clients MUST treat disputes from their own anchor nodes as higher priority than positive indirect attestations. Disputes from disconnected or unknown nodes SHOULD be displayed as unverified claims rather than automatically trusted.
 
 ## 3.6 Private Attestations
 
